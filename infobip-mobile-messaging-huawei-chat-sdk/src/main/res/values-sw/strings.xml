@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Imeshindikana kuunda kiambatisho kutoka kwenye faili iliyochaguliwa</string>
     <string name="ib_chat_ok">Sawa</string>
     <string name="ib_chat_error">Hitilafu imetokea</string>
+    <string name="ib_chat_error_title">Imeshindikana kupakia gumzo</string>
     <string name="ib_chat_error_code">Msimbo wa hitilafu: %1$s.</string>
     <string name="ib_chat_save">Hifadhi</string>
     <string name="ib_chat_attachments_take_a_photo">Piga picha</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Onyesha upya</string>
     <string name="ib_chat_attachment_pdf_page_desc">Ukurasa wa hati</string>
     <string name="ib_chat_attachment_preview_failed">Onyesho la kukagua halipatikani kwa kiambatisho hiki</string>
+    <string name="ib_chat_back">Rudi</string>
 </resources>

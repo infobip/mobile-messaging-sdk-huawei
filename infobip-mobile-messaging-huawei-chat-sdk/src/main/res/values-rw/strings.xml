@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Ntibishoboka gukora umugereka ukoresheje dosiye yatoranyijwe</string>
     <string name="ib_chat_ok">Sawa</string>
     <string name="ib_chat_error">Hari ikitagenda neza</string>
+    <string name="ib_chat_error_title">Ntibyashobotse gufungura ikiganiro</string>
     <string name="ib_chat_error_code">Kode y’ikosa: %1$s.</string>
     <string name="ib_chat_save">Bika</string>
     <string name="ib_chat_attachments_take_a_photo">Fata ifoto</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Vugurura</string>
     <string name="ib_chat_attachment_pdf_page_desc">Ipaji y’inyandiko</string>
     <string name="ib_chat_attachment_preview_failed">Igaragazambere ntiriboneka kuri uyu mugereka</string>
+    <string name="ib_chat_back">Subira inyuma</string>
 </resources>

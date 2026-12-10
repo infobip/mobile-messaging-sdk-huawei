@@ -7,6 +7,7 @@
  */
 package org.infobip.mobile.messaging.chat.models
 
+import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.VisualMediaType
 import androidx.annotation.StringRes
 import org.infobip.mobile.messaging.chat.R
 import org.infobip.mobile.messaging.chat.core.InAppChatException
@@ -17,7 +18,8 @@ import org.infobip.mobile.messaging.chat.core.InAppChatException
 enum class AttachmentSource {
     Camera,
     VideoRecorder,
-    FilePicker
+    FilePicker,
+    VisualMediaPicker
 }
 
 /**
@@ -62,5 +64,9 @@ internal sealed class AttachmentSourceSpecification(
     data class FilePicker(
         val mimeTypes: Set<String>
     ) : AttachmentSourceSpecification(AttachmentSource.FilePicker, R.string.ib_chat_attachments_select_file)
+
+    data class VisualMediaPicker(
+        val type: VisualMediaType
+    ) : AttachmentSourceSpecification(AttachmentSource.VisualMediaPicker, R.string.ib_chat_attachments_select_from_gallery)
 
 }

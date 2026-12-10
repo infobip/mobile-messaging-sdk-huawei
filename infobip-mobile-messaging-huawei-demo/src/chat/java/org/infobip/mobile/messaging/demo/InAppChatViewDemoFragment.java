@@ -15,6 +15,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentTransaction;
+
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -31,12 +38,6 @@ import org.infobip.mobile.messaging.logging.MobileMessagingLogger;
 import org.infobip.mobile.messaging.util.StringUtils;
 import org.jetbrains.annotations.NotNull;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentTransaction;
 import kotlin.Unit;
 
 public class InAppChatViewDemoFragment extends Fragment {
@@ -65,7 +66,13 @@ public class InAppChatViewDemoFragment extends Fragment {
         setUpExitButton();
         setUpChatNavigateBackButton();
         setUpInAppChatView();
+        setUpUiModeSelector();
         setUpMessageInput();
+    }
+
+    private void setUpUiModeSelector() {
+        InAppChatUiModeSelector selector = rootView.findViewById(R.id.uiModeSelector);
+        selector.bind(inAppChatView.getUiMode(), inAppChatView::setUiMode);
     }
 
     private void setUpExitButton() {
@@ -150,6 +157,11 @@ public class InAppChatViewDemoFragment extends Fragment {
             @Override
             public void onChatWidgetThemeChanged(@NonNull LivechatWidgetResult<String> result) {
                 MobileMessagingLogger.d(TAG, "On chat widget theme changed: " + result);
+            }
+
+            @Override
+            public void onChatUiModeChanged(@NonNull LivechatWidgetResult<String> result) {
+                MobileMessagingLogger.d(TAG, "On chat UI mode changed: " + result);
             }
 
             @Override

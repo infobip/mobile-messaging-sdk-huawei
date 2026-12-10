@@ -16,6 +16,16 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.constraintlayout.widget.Group;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentContainerView;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -32,15 +42,6 @@ import org.infobip.mobile.messaging.logging.MobileMessagingLogger;
 import org.infobip.mobile.messaging.util.StringUtils;
 import org.jetbrains.annotations.NotNull;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.constraintlayout.widget.Group;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentContainerView;
-import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentTransaction;
 import kotlin.Unit;
 
 public class InAppChatFragmentDemoFragment extends Fragment {
@@ -90,9 +91,15 @@ public class InAppChatFragmentDemoFragment extends Fragment {
         }
 
         setUpInAppChatFragment(withInAppChatToolbar, withInAppChatInput);
+        setUpUiModeSelector();
         updateCustomToolbar(withInAppChatToolbar); //Use your custom ActionBar/navigation UI if you don't use InAppChatFragment's ActionBar
         updateCustomMessageInput(withInAppChatInput); //Use your custom UI to compose message if you don't use InAppChatFragment's MessageInput
         setUpCheckboxes();
+    }
+
+    private void setUpUiModeSelector() {
+        InAppChatUiModeSelector selector = rootView.findViewById(R.id.uiModeSelector);
+        selector.bind(fragment.getUiMode(), fragment::setUiMode);
     }
 
     //region InAppChatFragment
@@ -165,6 +172,11 @@ public class InAppChatFragmentDemoFragment extends Fragment {
             @Override
             public void onChatWidgetThemeChanged(@NonNull LivechatWidgetResult<String> result) {
                 MobileMessagingLogger.d(TAG, "On chat widget theme changed: " + result);
+            }
+
+            @Override
+            public void onChatUiModeChanged(@NonNull LivechatWidgetResult<String> result) {
+                MobileMessagingLogger.d(TAG, "On chat UI mode changed: " + result);
             }
 
             @Override

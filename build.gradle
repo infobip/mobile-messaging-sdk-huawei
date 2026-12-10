@@ -24,6 +24,7 @@ plugins {
     id 'maven-publish'
     id "io.github.gradle-nexus.publish-plugin" version "2.0.0"
     id "org.jetbrains.kotlin.android" version "$mm_kotlinVersion" apply false
+    id 'org.jetbrains.kotlin.plugin.compose' version "$mm_kotlinVersion" apply false
     id "org.sonarqube" version "7.3.1.8318"
     id "jacoco"
     id "java"
@@ -35,7 +36,7 @@ ext {
     mm_compileSdkVersion = 37
     mm_targetSdkVersion = 37
     mm_buildToolsVersion = "37.0.0"
-    mm_androidSdkVersion = "16.7.0"
+    mm_androidSdkVersion = "16.9.0"
     mm_desugarJdkVersion = "2.1.3"
     mm_constraintLayoutVersion = "2.2.2"
     mm_appCompatVersion = "1.7.1"

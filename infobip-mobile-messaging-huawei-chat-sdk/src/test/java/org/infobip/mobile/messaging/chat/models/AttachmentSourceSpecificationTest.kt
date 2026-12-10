@@ -13,6 +13,19 @@ import org.junit.Test
 
 class AttachmentSourceSpecificationTest {
 
+    //region AttachmentSource
+    @Test
+    fun `new gallery source preserves existing Huawei source ordinals`() {
+        Assertions.assertThat(AttachmentSource.entries).containsExactly(
+            AttachmentSource.Camera,
+            AttachmentSource.VideoRecorder,
+            AttachmentSource.FilePicker,
+            AttachmentSource.VisualMediaPicker,
+        )
+    }
+    //endregion
+
+    //region Camera
     @Test
     fun `camera source specification throws exception for not allowed extension`() {
         Assertions.assertThatThrownBy { AttachmentSourceSpecification.Camera("svg") }
@@ -20,11 +33,15 @@ class AttachmentSourceSpecificationTest {
             .hasMessageContaining("Photo attachment has invalid file extension.")
     }
 
+    //endregion
+
+    //region VideoRecorder
     @Test
     fun `video recorder source specification throws exception for not allowed extension`() {
         Assertions.assertThatThrownBy { AttachmentSourceSpecification.VideoRecorder("avi") }
             .isInstanceOf(InAppChatException.InvalidVideoAttachmentExtension::class.java)
             .hasMessageContaining("Video attachment has invalid file extension.")
     }
+    //endregion
 
 }

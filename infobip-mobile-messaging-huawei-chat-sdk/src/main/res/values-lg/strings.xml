@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Tekisoboka kukola fayiro eyungiddwako okuva mu fayiro erondeddwa</string>
     <string name="ib_chat_ok">Kale</string>
     <string name="ib_chat_error">Waliwo ekikyamu</string>
+    <string name="ib_chat_error_title">Emboozi tesobodde kuggulwawo</string>
     <string name="ib_chat_error_code">Koodi y’ensobi: %1$s.</string>
     <string name="ib_chat_save">Tereka</string>
     <string name="ib_chat_attachments_take_a_photo">Kuba ekifaananyi</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Ddamu otikke</string>
     <string name="ib_chat_attachment_pdf_page_desc">Omuko gw’ekiwandiiko</string>
     <string name="ib_chat_attachment_preview_failed">Okulaba nga tekunnaggulawo tekuliwo ku fayiro eno eyungiddwako</string>
+    <string name="ib_chat_back">Ddayo</string>
 </resources>

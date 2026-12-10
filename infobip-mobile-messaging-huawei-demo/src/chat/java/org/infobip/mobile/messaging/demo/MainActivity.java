@@ -26,6 +26,16 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.Toast;
 
+import androidx.annotation.IdRes;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.content.res.AppCompatResources;
+import androidx.core.content.res.ResourcesCompat;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentTransaction;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
+
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -57,15 +67,6 @@ import org.infobip.mobile.messaging.mobileapi.Result;
 import org.infobip.mobile.messaging.util.StringUtils;
 import org.jetbrains.annotations.NotNull;
 
-import androidx.annotation.IdRes;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.content.res.AppCompatResources;
-import androidx.core.content.res.ResourcesCompat;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentTransaction;
-import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import kotlin.Unit;
 
 /**
@@ -132,6 +133,7 @@ public class MainActivity extends AppCompatActivity {
         setSupportActionBar(this.findViewById(R.id.toolbar));
         inAppChat.activate();
         inAppChat.setPushNavigationEnabled(true);
+        setUpUiModeSelector();
         setUpPushRegIdField();
         setUpSubjectTypeSpinner();
         setUpOpenChatActivityButton();
@@ -144,6 +146,11 @@ public class MainActivity extends AppCompatActivity {
         setUpRuntimeCustomization();
         setUpInAppChatAvailabilityReceiver();
         onChatAvailabilityUpdated(inAppChat.isChatAvailable(), false);
+    }
+
+    private void setUpUiModeSelector() {
+        InAppChatUiModeSelector selector = findViewById(R.id.uiModeSelector);
+        selector.bind(inAppChat.getUiMode(), inAppChat::setUiMode);
     }
 
     @Override
@@ -385,6 +392,11 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onChatWidgetThemeChanged(@NonNull LivechatWidgetResult<String> result) {
                 MobileMessagingLogger.d(TAG, "On chat widget theme changed: " + result);
+            }
+
+            @Override
+            public void onChatUiModeChanged(@NonNull LivechatWidgetResult<String> result) {
+                MobileMessagingLogger.d(TAG, "On chat UI mode changed: " + result);
             }
 
             @Override

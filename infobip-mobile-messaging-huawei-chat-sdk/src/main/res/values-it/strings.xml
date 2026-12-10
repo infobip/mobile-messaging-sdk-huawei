@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Impossibile creare allegato dal file selezionato</string>
     <string name="ib_chat_ok">OK</string>
     <string name="ib_chat_error">Si è verificato un errore</string>
+    <string name="ib_chat_error_title">Impossibile caricare la chat</string>
     <string name="ib_chat_error_code">Codice errore: %1$s.</string>
     <string name="ib_chat_save">Salva</string>
     <string name="ib_chat_attachments_take_a_photo">Scatta una foto</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Aggiorna</string>
     <string name="ib_chat_attachment_pdf_page_desc">Pagina del documento</string>
     <string name="ib_chat_attachment_preview_failed">Anteprima non disponibile per questo allegato</string>
+    <string name="ib_chat_back">Indietro</string>
 </resources>
