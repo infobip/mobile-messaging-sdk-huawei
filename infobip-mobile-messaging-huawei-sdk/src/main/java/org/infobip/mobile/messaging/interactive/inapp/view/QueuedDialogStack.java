@@ -22,10 +22,8 @@ import org.infobip.mobile.messaging.interactive.inapp.view.ctx.InAppWebCtx;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-
-public class QueuedDialogStack implements DialogStack, InAppCtxVisitor  {
+public class QueuedDialogStack implements DialogStack, InAppCtxVisitor {
     public static final int MAX_IN_APP_QUEUE_SIZE = 1;
-
     private final Queue<InAppCtx> queue = new ConcurrentLinkedQueue<>();
 
     @Override
@@ -38,13 +36,15 @@ public class QueuedDialogStack implements DialogStack, InAppCtxVisitor  {
 
     @Override
     public void remove(InAppView view) {
+        InAppCtx head = queue.peek();
         for (InAppCtx ctx : queue) {
             if (ctx.getInAppView().equals(view)) {
                 queue.remove(ctx);
+                // Cancelling a queued FF must not re-show the active mirror/FF.
+                if (ctx == head) show(queue.peek());
                 break;
             }
         }
-        show(queue.peek());
     }
 
     @Override
@@ -56,6 +56,7 @@ public class QueuedDialogStack implements DialogStack, InAppCtxVisitor  {
         if (ctx == null) {
             return;
         }
+
         ctx.accept(this);
     }
 
@@ -76,7 +77,6 @@ public class QueuedDialogStack implements DialogStack, InAppCtxVisitor  {
             }
         }.execute(imageUrl);
     }
-
 
     @Override
     public void visit(InAppWebCtx ctx) {

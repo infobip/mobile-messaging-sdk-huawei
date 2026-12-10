@@ -175,6 +175,8 @@ public class MobileMessagingCore
     private MobileNetworkStateListener mobileNetworkStateListener;
     private PlayServicesSupport playServicesSupport;
     private NotificationSettings notificationSettings;
+    // Runtime permission is not persisted: a new process starts from the builder's initial policy.
+    private static volatile Boolean runtimeFullFeaturedInAppDisplayEnabled;
     private MessageStore messageStore;
     private MessageStoreWrapper messageStoreWrapper;
     private final Context context;
@@ -1460,6 +1462,22 @@ public class MobileMessagingCore
         PreferenceHelper.saveBoolean(context, MobileMessagingProperty.POST_NOTIFICATIONS_REQUEST_ENABLED, postNotificationPermissionRequest);
     }
 
+    @Override
+    public boolean isFullFeaturedInAppDisplayEnabled() {
+        Boolean runtime = runtimeFullFeaturedInAppDisplayEnabled;
+        return runtime != null ? runtime : PreferenceHelper.findBoolean(context, MobileMessagingProperty.FULL_FEATURE_IN_APP_DISPLAY_ENABLED);
+    }
+
+    @Override
+    public void setFullFeaturedInAppDisplayEnabled(boolean enabled) {
+        runtimeFullFeaturedInAppDisplayEnabled = enabled;
+        // Lookup only: a module created later reads the current value when it builds its in-app handler.
+        MessageHandlerModule interactive = messageHandlerModules.get(MobileInteractiveImpl.class.getName());
+        if (interactive instanceof MobileInteractiveImpl) {
+            ((MobileInteractiveImpl) interactive).fullFeaturedInAppDisplayChanged();
+        }
+    }
+
     static void setFullFeatureInAppsEnabled(Context context, boolean fullFeaturedInApps) {
         PreferenceHelper.saveBoolean(context, MobileMessagingProperty.FULL_FEATURE_IN_APPS_ENABLED, fullFeaturedInApps);
     }
@@ -1559,6 +1577,9 @@ public class MobileMessagingCore
         PreferenceHelper.remove(context, MobileMessagingProperty.BASEURL_CHECK_INTERVAL_HOURS);
         PreferenceHelper.remove(context, MobileMessagingProperty.POST_NOTIFICATIONS_REQUEST_ENABLED);
         PreferenceHelper.remove(context, MobileMessagingProperty.FULL_FEATURE_IN_APPS_ENABLED);
+        // FULL_FEATURE_IN_APP_DISPLAY_ENABLED is app policy, not installation data, so it is intentionally kept:
+        // a process started in background before Builder.build() (push wake-up, late plugin init) must not
+        // fall back to "enabled". Pending FF content is dropped by the interactive module's cleanup.
         PreferenceHelper.remove(context, MobileMessagingProperty.NOTIFICATION_CHANNEL_ID);
         PreferenceHelper.remove(context, MobileMessagingProperty.NOTIFICATION_CHANNEL_AUDIO);
 
@@ -2251,6 +2272,7 @@ public class MobileMessagingCore
 
         private final Application application;
         private NotificationSettings notificationSettings = null;
+        private boolean fullFeaturedInAppDisplayEnabled = true;
         private String applicationCode = null;
         private ApplicationCodeProvider applicationCodeProvider;
         private Cryptor oldCryptor = null;
@@ -2372,6 +2394,12 @@ public class MobileMessagingCore
             return this;
         }
 
+        /** Sets the initial FF presentation policy before any message handlers are started. */
+        public Builder withFullFeaturedInAppDisplayEnabled(boolean enabled) {
+            fullFeaturedInAppDisplayEnabled = enabled;
+            return this;
+        }
+
         /**
          * Builds the <i>MobileMessagingCore</i> configuration. Registration token patch is started by default.
          * Any messages received in the past will be reported as delivered!
@@ -2381,6 +2409,9 @@ public class MobileMessagingCore
         public MobileMessagingCore build(@Nullable final InitListener initListener) {
             final Context applicationContext = application.getApplicationContext();
             cleanupLibraryDataIfAppCodeWasChanged(applicationContext);
+            // Apply after app-code cleanup and before constructing/starting message handlers.
+            PreferenceHelper.saveBoolean(applicationContext, MobileMessagingProperty.FULL_FEATURE_IN_APP_DISPLAY_ENABLED, fullFeaturedInAppDisplayEnabled);
+            runtimeFullFeaturedInAppDisplayEnabled = fullFeaturedInAppDisplayEnabled;
 
             Platform.verify(application);
 
